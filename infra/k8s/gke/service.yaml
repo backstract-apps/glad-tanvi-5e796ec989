@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: glad-tanvi-5e796ec989-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: glad-tanvi-5e796ec989
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

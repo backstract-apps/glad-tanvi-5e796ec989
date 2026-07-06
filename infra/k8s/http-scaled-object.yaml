@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: glad-tanvi-5e796ec989-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-558303-coll-3bd8f24079ea40e8b6494cc3fdaa3904/ # e.g. /infallible-naveen-... glad-tanvi-5e796ec989/
+  scaleTargetRef:
+    name: glad-tanvi-5e796ec989-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: glad-tanvi-5e796ec989-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
